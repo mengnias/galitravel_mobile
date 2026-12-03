@@ -4,7 +4,7 @@ import 'package:galitravel_mobile/main.dart';
 void main() {
   testWidgets('App renders home screen smoke test', (WidgetTester tester) async {
     // Build aplikasi utama
-    await tester.pumpWidget(const FlightBookingWhiteLabelApp());
+    await tester.pumpWidget(const GaliTravelApp());
     await tester.pumpAndSettle();
 
     // Verifikasi elemen utama halaman beranda tampil

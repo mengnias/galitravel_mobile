@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
 import '../models/booking_models.dart';
 import '../data/dummy_data.dart';
@@ -107,7 +107,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: AppColors.dangerRed.withOpacity(0.1),
+                          color: AppColors.dangerRed.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
@@ -271,7 +271,6 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
       ),
       body: Column(
         children: [
-          // HEADER RINGKASAN + SWITCH TAB ADMIN
           Container(
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
@@ -281,7 +280,6 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
             ),
             child: Column(
               children: [
-                // TAB PEMESANAN vs KELOLA USER
                 Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
@@ -326,7 +324,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: AppColors.primaryGold.withOpacity(0.15),
+                            color: AppColors.primaryGold.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: const Icon(Icons.payments_outlined, color: AppColors.primaryGold),
@@ -376,8 +374,6 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
               ],
             ),
           ),
-
-          // KONTEN SESUAI TAB
           if (_activeTab == 0) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
@@ -451,7 +447,6 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                     ),
             ),
           ] else ...[
-            // TAB KELOLA USER
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
               child: Row(
@@ -684,7 +679,7 @@ class _AdminOrderCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: statusColor.withOpacity(0.12),
+                  color: statusColor.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(

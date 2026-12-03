@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
 import '../models/booking_models.dart';
@@ -259,7 +259,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.08),
+                            color: Colors.white.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(color: Colors.white12),
                           ),
@@ -268,7 +268,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               Icon(Icons.flight_takeoff_rounded, color: AppColors.primaryGold, size: 16),
                               SizedBox(width: 6),
                               Text(
-                                'Layanan Tiket Pesawat',
+                                'Layanan Tiket Pesawat Domestik',
                                 style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w500),
                               ),
                             ],
@@ -352,8 +352,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     const SizedBox(height: 20),
-
-                    // KARTU PENCARIAN PENERBANGAN (SEKALI JALAN)
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -373,15 +371,13 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           const SizedBox(height: 12),
-
-                          // BAR PENUMPANG & KELAS
                           InkWell(
                             onTap: _pickPassengersAndClass,
                             borderRadius: BorderRadius.circular(12),
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.06),
+                                color: Colors.white.withValues(alpha: 0.06),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Row(
@@ -399,8 +395,6 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           const SizedBox(height: 12),
-
-                          // BANDARA ASAL & TUJUAN + TOMBOL SWAP
                           Stack(
                             alignment: Alignment.centerRight,
                             children: [
@@ -430,8 +424,6 @@ class _HomeScreenState extends State<HomeScreen> {
                             ],
                           ),
                           const SizedBox(height: 10),
-
-                          // TANGGAL KEBERANGKATAN
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
@@ -458,8 +450,6 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           const SizedBox(height: 14),
-
-                          // TOMBOL CARI TIKET
                           SizedBox(
                             width: double.infinity,
                             child: ElevatedButton.icon(
@@ -486,8 +476,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-
-          // KEUNGGULAN LAYANAN
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
             child: Column(
@@ -549,8 +537,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
-
-          // MITRA PERUSAHAAN (AUTO-SCROLL MARQUEE + ICON ASSET)
           const _PartnerMarqueeSection(),
         ],
       ),

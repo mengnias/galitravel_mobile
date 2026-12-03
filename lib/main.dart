@@ -1,25 +1,27 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import 'theme/app_colors.dart';
 import 'theme/responsive_layout.dart';
 import 'screens/main_shell_screen.dart';
 
 void main() {
-  runApp(const FlightBookingWhiteLabelApp());
+  runApp(const GaliTravelApp());
 }
 
-class FlightBookingWhiteLabelApp extends StatelessWidget {
-  const FlightBookingWhiteLabelApp({super.key});
+class GaliTravelApp extends StatelessWidget {
+  const GaliTravelApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     final baseTextTheme = GoogleFonts.poppinsTextTheme();
+
     return MaterialApp(
-      title: 'Flight Booking App',
+      title: 'GaliTravel',
       debugShowCheckedModeBanner: false,
-      // Aktifkan pembungkus responsif untuk semua halaman & dialog
       builder: (context, child) {
         if (child == null) return const SizedBox.shrink();
+
         return ResponsiveAppWrapper(child: child);
       },
       theme: ThemeData(
@@ -31,7 +33,9 @@ class FlightBookingWhiteLabelApp extends StatelessWidget {
           surface: AppColors.cardWhite,
         ),
         textTheme: baseTextTheme.copyWith(
-          bodyMedium: baseTextTheme.bodyMedium?.copyWith(color: AppColors.textPrimary),
+          bodyMedium: baseTextTheme.bodyMedium?.copyWith(
+            color: AppColors.textPrimary,
+          ),
         ),
         appBarTheme: AppBarTheme(
           backgroundColor: AppColors.cardWhite,

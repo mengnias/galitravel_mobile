@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
 import '../models/booking_models.dart';
 
@@ -37,12 +37,13 @@ class FlightItineraryScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // HEADER E-TIKET (WHITE-LABEL RESPONSIF)
                       Container(
                         padding: EdgeInsets.all(cardPadding),
                         decoration: const BoxDecoration(
                           color: AppColors.primaryGold,
-                          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(24),
+                          ),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -62,21 +63,33 @@ class FlightItineraryScreen extends StatelessWidget {
                                   const SizedBox(height: 2),
                                   const Text(
                                     'IATA Accredited • Resmi & Terverifikasi',
-                                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w500,
+                                    ),
                                   ),
                                 ],
                               ),
                             ),
                             const SizedBox(width: 8),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
                               decoration: BoxDecoration(
                                 color: AppColors.darkSurface,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Column(
                                 children: [
-                                  const Text('KODE PNR', style: TextStyle(color: Colors.white60, fontSize: 9)),
+                                  const Text(
+                                    'KODE PNR',
+                                    style: TextStyle(
+                                      color: Colors.white60,
+                                      fontSize: 9,
+                                    ),
+                                  ),
                                   Text(
                                     order.bookingCode,
                                     style: TextStyle(
@@ -92,8 +105,6 @@ class FlightItineraryScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-
-                      // KONTEN DETAIL RUTE & PENUMPANG
                       Padding(
                         padding: EdgeInsets.all(cardPadding),
                         child: Column(
@@ -105,15 +116,23 @@ class FlightItineraryScreen extends StatelessWidget {
                                 Expanded(
                                   child: Text(
                                     '${order.flight.airline} • ${order.flight.flightNumber}',
-                                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 13.5,
+                                    ),
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
                                 const SizedBox(width: 8),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 3,
+                                  ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.successGreen.withOpacity(0.12),
+                                    color: AppColors.successGreen.withValues(
+                                      alpha: 0.12,
+                                    ),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: const Text(
@@ -128,22 +147,27 @@ class FlightItineraryScreen extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 16),
-
-                            // RUTE KEBERANGKATAN -> TUJUAN RESPONSIF
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         order.origin.code,
-                                        style: TextStyle(fontSize: isCompact ? 21 : 24, fontWeight: FontWeight.w800),
+                                        style: TextStyle(
+                                          fontSize: isCompact ? 21 : 24,
+                                          fontWeight: FontWeight.w800,
+                                        ),
                                       ),
                                       Text(
                                         order.origin.city,
-                                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                                        style: const TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                        ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -159,14 +183,23 @@ class FlightItineraryScreen extends StatelessWidget {
                                   ),
                                 ),
                                 Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                  ),
                                   child: Column(
                                     children: [
-                                      const Icon(Icons.flight_takeoff_rounded, color: AppColors.primaryGoldDark, size: 24),
+                                      const Icon(
+                                        Icons.flight_takeoff_rounded,
+                                        color: AppColors.primaryGoldDark,
+                                        size: 24,
+                                      ),
                                       const SizedBox(height: 4),
                                       Text(
                                         order.flight.duration,
-                                        style: const TextStyle(fontSize: 10.5, color: AppColors.textSecondary),
+                                        style: const TextStyle(
+                                          fontSize: 10.5,
+                                          color: AppColors.textSecondary,
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -177,11 +210,17 @@ class FlightItineraryScreen extends StatelessWidget {
                                     children: [
                                       Text(
                                         order.destination.code,
-                                        style: TextStyle(fontSize: isCompact ? 21 : 24, fontWeight: FontWeight.w800),
+                                        style: TextStyle(
+                                          fontSize: isCompact ? 21 : 24,
+                                          fontWeight: FontWeight.w800,
+                                        ),
                                       ),
                                       Text(
                                         order.destination.city,
-                                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                                        style: const TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                        ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -199,8 +238,6 @@ class FlightItineraryScreen extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 12),
-
-                            // KOTAK INFO TANGGAL & TERMINAL RESPONSIF
                             Container(
                               width: double.infinity,
                               padding: const EdgeInsets.all(10),
@@ -215,25 +252,32 @@ class FlightItineraryScreen extends StatelessWidget {
                                 children: [
                                   Text(
                                     'Tanggal: ${order.departDate}',
-                                    style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600),
+                                    style: const TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
                                   Text(
                                     order.flight.terminal,
-                                    style: const TextStyle(fontSize: 11.5, color: AppColors.textSecondary),
+                                    style: const TextStyle(
+                                      fontSize: 11.5,
+                                      color: AppColors.textSecondary,
+                                    ),
                                   ),
                                 ],
                               ),
                             ),
                             const Divider(height: 28),
-
-                            // DAFTAR PENUMPANG & NOMOR E-TIKET (ANTI OVERFLOW)
                             const Text(
                               'Daftar Penumpang & Nomor E-Tiket',
-                              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                              ),
                             ),
                             const SizedBox(height: 10),
                             ...List.generate(order.passengers.length, (idx) {
-                              final p = order.passengers[idx];
+                              final passenger = order.passengers[idx];
                               return Padding(
                                 padding: const EdgeInsets.only(bottom: 10),
                                 child: Row(
@@ -241,22 +285,32 @@ class FlightItineraryScreen extends StatelessWidget {
                                   children: [
                                     Expanded(
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            '${idx + 1}. ${p.title} ${p.fullName}',
-                                            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12.5),
+                                            '${idx + 1}. ${passenger.title} ${passenger.fullName}',
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 12.5,
+                                            ),
                                           ),
                                           Text(
-                                            'Paspor/NIK: ${p.idNumber} • ${order.flight.baggage}',
-                                            style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                                            'Paspor/NIK: ${passenger.idNumber} • ${order.flight.baggage}',
+                                            style: const TextStyle(
+                                              fontSize: 11,
+                                              color: AppColors.textSecondary,
+                                            ),
                                           ),
                                         ],
                                       ),
                                     ),
                                     const SizedBox(width: 8),
                                     Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 3,
+                                      ),
                                       decoration: BoxDecoration(
                                         color: AppColors.softGoldBg,
                                         borderRadius: BorderRadius.circular(6),
@@ -275,15 +329,16 @@ class FlightItineraryScreen extends StatelessWidget {
                               );
                             }),
                             const Divider(height: 28),
-
-                            // QR CODE BOARDING CHECK-IN
                             Center(
                               child: Column(
                                 children: [
                                   Container(
                                     padding: const EdgeInsets.all(12),
                                     decoration: BoxDecoration(
-                                      border: Border.all(color: AppColors.borderLight, width: 1.5),
+                                      border: Border.all(
+                                        color: AppColors.borderLight,
+                                        width: 1.5,
+                                      ),
                                       borderRadius: BorderRadius.circular(14),
                                     ),
                                     child: Icon(
@@ -296,7 +351,10 @@ class FlightItineraryScreen extends StatelessWidget {
                                   const Text(
                                     'Tunjukkan QR Code ini saat Check-in di Bandara',
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: AppColors.textSecondary,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -308,25 +366,30 @@ class FlightItineraryScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-
-                // TOMBOL AKSI UNDUH & BAGIKAN
                 Row(
                   children: [
                     Expanded(
                       child: OutlinedButton.icon(
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Mengunduh dokumen E-Tiket PDF...')),
+                            const SnackBar(
+                              content: Text('Mengunduh dokumen E-Tiket PDF...'),
+                            ),
                           );
                         },
                         style: OutlinedButton.styleFrom(
                           foregroundColor: Colors.white,
                           side: const BorderSide(color: Colors.white24),
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
                         icon: const Icon(Icons.download_rounded, size: 18),
-                        label: const Text('Unduh PDF', style: TextStyle(fontSize: 13)),
+                        label: const Text(
+                          'Unduh PDF',
+                          style: TextStyle(fontSize: 13),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -334,17 +397,29 @@ class FlightItineraryScreen extends StatelessWidget {
                       child: ElevatedButton.icon(
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Itinerary siap dikirim via WhatsApp')),
+                            const SnackBar(
+                              content: Text(
+                                'Itinerary siap dikirim via WhatsApp',
+                              ),
+                            ),
                           );
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primaryGold,
                           foregroundColor: AppColors.textPrimary,
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
                         icon: const Icon(Icons.share_rounded, size: 18),
-                        label: const Text('Bagikan', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                        label: const Text(
+                          'Bagikan',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 13,
+                          ),
+                        ),
                       ),
                     ),
                   ],

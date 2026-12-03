@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
 import '../models/booking_models.dart';
 
@@ -27,10 +27,17 @@ class LoginAccountScreen extends StatefulWidget {
 }
 
 class _LoginAccountScreenState extends State<LoginAccountScreen> {
-  final _emailController = TextEditingController(text: 'budi.santoso@corporate.id');
-  final _passwordController = TextEditingController(text: 'password123');
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
   bool _obscurePassword = true;
   String? _loginError;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   void _handleLogin() {
     final emailInput = _emailController.text.trim().toLowerCase();
@@ -134,7 +141,7 @@ class _LoginAccountScreenState extends State<LoginAccountScreen> {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: AppColors.dangerRed.withOpacity(0.1),
+                          color: AppColors.dangerRed.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
@@ -146,8 +153,10 @@ class _LoginAccountScreenState extends State<LoginAccountScreen> {
                     const SizedBox(height: 20),
                     TextField(
                       controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
                       decoration: const InputDecoration(
                         labelText: 'Email',
+                        hintText: 'Masukkan alamat email',
                         prefixIcon: Icon(Icons.email_outlined),
                         border: OutlineInputBorder(),
                       ),
@@ -158,6 +167,7 @@ class _LoginAccountScreenState extends State<LoginAccountScreen> {
                       obscureText: _obscurePassword,
                       decoration: InputDecoration(
                         labelText: 'Kata Sandi',
+                        hintText: 'Masukkan kata sandi',
                         prefixIcon: const Icon(Icons.lock_outline),
                         suffixIcon: IconButton(
                           icon: Icon(_obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
@@ -180,40 +190,6 @@ class _LoginAccountScreenState extends State<LoginAccountScreen> {
                         child: const Text('Masuk', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
                       ),
                     ),
-                    const SizedBox(height: 16),
-                    const Divider(),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Login Cepat Akun Terdaftar (Tersinkronisasi dengan Admin):',
-                      style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
-                    ),
-                    const SizedBox(height: 10),
-                    ...widget.registeredUsers.map((u) {
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: SizedBox(
-                          width: double.infinity,
-                          child: OutlinedButton.icon(
-                            onPressed: () {
-                              widget.onAuthSuccess(u.name, u.email, u.isAdmin);
-                              Navigator.pop(context);
-                            },
-                            style: OutlinedButton.styleFrom(
-                              backgroundColor: u.isAdmin ? AppColors.darkSurface : AppColors.cardWhite,
-                              foregroundColor: u.isAdmin ? AppColors.primaryGold : AppColors.textPrimary,
-                              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                            ),
-                            icon: Icon(u.isAdmin ? Icons.admin_panel_settings : Icons.person_outline, size: 18),
-                            label: Text(
-                              '${u.name} (${u.isAdmin ? "Admin" : "User"}) • ${u.email}',
-                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
                   ],
                 ),
               ),

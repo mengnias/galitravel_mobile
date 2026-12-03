@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
 import '../models/booking_models.dart';
 import '../data/dummy_data.dart';
@@ -82,8 +82,6 @@ class _FlightDetailPassengerScreenState extends State<FlightDetailPassengerScree
       );
       return;
     }
-
-    // Pastikan nama penumpang terisi default jika dibiarkan kosong
     for (int i = 0; i < _passengers.length; i++) {
       if (_passengers[i].fullName.trim().isEmpty) {
         _passengers[i].fullName = i == 0 ? name : 'Penumpang ${i + 1}';
@@ -220,7 +218,7 @@ class _FlightDetailPassengerScreenState extends State<FlightDetailPassengerScree
                     Text('Penumpang ${idx + 1} (Dewasa)', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
                     const SizedBox(height: 10),
                     DropdownButtonFormField<String>(
-                      value: pax.title,
+                      initialValue: pax.title,
                       decoration: const InputDecoration(labelText: 'Titel', border: OutlineInputBorder()),
                       items: ['Tuan', 'Nyonya', 'Nona'].map((t) => DropdownMenuItem(value: t, child: Text(t))).toList(),
                       onChanged: (val) => setState(() => pax.title = val ?? 'Tuan'),
@@ -256,7 +254,7 @@ class _FlightDetailPassengerScreenState extends State<FlightDetailPassengerScree
                 border: Border.all(color: AppColors.borderLight),
               ),
               child: SwitchListTile(
-                activeColor: AppColors.primaryGoldDark,
+                activeThumbColor: AppColors.primaryGoldDark,
                 title: const Text('Asuransi Perjalanan Lengkap', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
                 subtitle: const Text('Perlindungan keterlambatan & pembatalan (+Rp 95.000/pax)', style: TextStyle(fontSize: 11.5)),
                 value: _extraInsurance,

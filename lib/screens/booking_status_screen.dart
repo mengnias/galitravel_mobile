@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../theme/app_colors.dart';
 import '../models/booking_models.dart';
@@ -8,7 +8,7 @@ import 'flight_itinerary_screen.dart';
 class BookingStatusScreen extends StatefulWidget {
   final List<BookingOrder> orders;
   final bool isLoggedIn;
-  final Function(String) onConfirmPayment;
+  final ValueChanged<String> onConfirmPayment;
 
   const BookingStatusScreen({
     super.key,
@@ -98,16 +98,16 @@ class _BookingStatusScreenState extends State<BookingStatusScreen> {
                       final isIssued = order.status == 'ISSUED';
                       final isCancelled = order.status == 'CANCELLED';
 
-                      Color badgeBg = AppColors.warningAmber.withOpacity(0.15);
+                      Color badgeBg = AppColors.warningAmber.withValues(alpha: 0.15);
                       Color badgeText = AppColors.warningAmber;
                       String badgeLabel = 'Menunggu Pembayaran';
 
                       if (isIssued) {
-                        badgeBg = AppColors.successGreen.withOpacity(0.12);
+                        badgeBg = AppColors.successGreen.withValues(alpha: 0.12);
                         badgeText = AppColors.successGreen;
                         badgeLabel = 'E-Tiket Terbit';
                       } else if (isCancelled) {
-                        badgeBg = AppColors.dangerRed.withOpacity(0.12);
+                        badgeBg = AppColors.dangerRed.withValues(alpha: 0.12);
                         badgeText = AppColors.dangerRed;
                         badgeLabel = 'Dibatalkan';
                       }
@@ -129,7 +129,10 @@ class _BookingStatusScreenState extends State<BookingStatusScreen> {
                                 Text(
                                   'Order ID: ${order.orderId}',
                                   style: const TextStyle(
-                                      fontSize: 11.5, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
+                                    fontSize: 11.5,
+                                    color: AppColors.textSecondary,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -206,9 +209,20 @@ class _BookingStatusScreenState extends State<BookingStatusScreen> {
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    const Text('Total', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
-                                    Text(formatRupiah(order.totalAmount),
-                                        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                                    const Text(
+                                      'Total',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        color: AppColors.textSecondary,
+                                      ),
+                                    ),
+                                    Text(
+                                      formatRupiah(order.totalAmount),
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 14,
+                                      ),
+                                    ),
                                   ],
                                 ),
                                 if (isIssued)
